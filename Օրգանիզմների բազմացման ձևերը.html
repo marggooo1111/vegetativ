@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="hy"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Օրգանիզմների բազմացման ձևերը</title>
+<meta name="claude:search" content="Interactive Armenian-language biology lesson on asexual and vegetative reproduction. Scrollable sections, animated cards, a 3D lab with five animations, a comparison table and a 10-question quiz. Dark blue and bordeaux glassmorphism style.">
+<style>
+:root{--bg:#eef0f4;--tx:#14213d;--cd:rgba(255,255,255,.72);--ac:#7b1e3a;--bl:#14285a;--ln:rgba(20,40,90,.15);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1226;--tx:#eef0f6;--cd:rgba(255,255,255,.07);--ac:#e0728f;--bl:#8fb0ff;--ln:rgba(255,255,255,.14)}}
+:root[data-theme=dark]{--bg:#0d1226;--tx:#eef0f6;--cd:rgba(255,255,255,.07);--ac:#e0728f;--bl:#8fb0ff;--ln:rgba(255,255,255,.14)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 "Noto Sans Armenian","Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-family:"Noto Serif Armenian",Georgia,serif;line-height:1.2}
+nav{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;gap:4px;overflow-x:auto;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:rgba(20,40,90,.6);backdrop-filter:blur(14px)}
+nav a{color:#fff;text-decoration:none;padding:6px 14px;border-radius:99px;white-space:nowrap;font-size:14px;transition:.2s}nav a:hover{background:rgba(255,255,255,.2)}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;padding:90px 20px 40px;background:linear-gradient(135deg,#5a1228,#14285a)}
+.orbs span{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.4),rgba(255,255,255,.04));animation:fl 7s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translateY(-26px) scale(1.07)}}
+.hero h1{font-size:clamp(2.2rem,7vw,5rem)}.hero p{font-size:clamp(1.1rem,3vw,1.7rem);opacity:.85;margin:14px 0 30px}
+.btn,.b{display:inline-block;border:0;cursor:pointer;font:inherit;color:#fff;text-decoration:none;padding:12px 26px;border-radius:99px;background:linear-gradient(135deg,#7b1e3a,#14285a);box-shadow:0 8px 24px rgba(0,0,0,.25);transition:.3s}
+.hero .btn{border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);backdrop-filter:blur(10px)}.btn:hover,.b:hover{transform:translateY(-3px)}
+.sec{max-width:1100px;margin:auto;padding:80px 20px 20px}.sec h2{font-size:clamp(1.7rem,4vw,2.6rem);color:var(--ac);margin-bottom:10px}.sec>p{max-width:760px;margin-bottom:24px}
+.g{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.c{background:var(--cd);backdrop-filter:blur(12px);border:1px solid var(--ln);border-radius:20px;padding:20px;box-shadow:0 8px 30px rgba(20,40,90,.1);transition:transform .3s,box-shadow .3s}
+.c:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(123,30,58,.22)}.c h3{margin-bottom:8px;color:var(--bl)}.c b{color:var(--ac)}
+.v{position:relative;height:100px;margin-bottom:10px;display:grid;place-items:center;border-radius:14px;background:rgba(20,40,90,.08)}
+.v i{position:absolute;width:44px;height:44px;border-radius:50%;background:var(--ac);opacity:.9;animation:m 3s ease-in-out infinite alternate}
+@keyframes m{from{transform:translate(0,0) scale(var(--s0,1))}to{transform:translate(var(--x,0),var(--y,0)) scale(1)}}
+.v3 i{border-radius:8px;width:56px;height:20px}.v4 i+i{width:10px;height:10px;background:var(--bl)}
+button.k{display:block;width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer}.k span{display:block}.k .e{font-size:2.4rem}.k .m{display:none;margin-top:8px}.k.open .m{display:block}.k .h{font-size:13px;opacity:.6;margin-top:6px}.k.open{border-color:var(--ac)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.t{border:1px solid var(--ln);background:var(--cd);color:var(--tx);border-radius:99px;padding:8px 16px;cursor:pointer;font:inherit}.t.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.lab{height:min(60vh,380px);border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#14285a,#3a1226)}canvas{width:100%;height:100%;display:block}
+.tw{overflow-x:auto;padding:0!important}table{width:100%;border-collapse:collapse;min-width:520px}th{background:#14285a;color:#fff}th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--ln)}td:first-child{font-weight:700;color:var(--ac)}
+#qz{max-width:700px;margin:auto}.o{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 16px;border-radius:14px;border:1px solid var(--ln);background:var(--cd);color:var(--tx);font:inherit;cursor:pointer;transition:.2s}.o:hover:not(:disabled){border-color:var(--ac);transform:translateX(4px)}
+.o.ok{background:#1f8a4c;color:#fff;border-color:#1f8a4c}.o.no{background:#a3243f;color:#fff;border-color:#a3243f}.g1{color:#1f8a4c}.r1{color:#c0365a}#fb p{margin:12px 0}
+.bar{height:6px;border-radius:9px;background:var(--ln);margin:10px 0 16px;overflow:hidden}.bar b{display:block;height:100%;background:linear-gradient(90deg,#7b1e3a,#14285a)}
+footer{text-align:center;padding:50px 20px;opacity:.6}
+</style></head><body>
+<nav><a href="#s1">Բազմացում</a><a href="#s2">Անսեռ</a><a href="#s3">Վեգետատիվ</a><a href="#lab">3D</a><a href="#s4">Համեմատություն</a><a href="#s5">Թեստ</a></nav>
+<header class="hero"><div class="orbs" aria-hidden="true"><span style="width:180px;height:180px;left:8%;top:18%"></span><span style="width:90px;height:90px;left:78%;top:14%;animation-delay:-2s"></span><span style="width:240px;height:240px;left:70%;top:58%;animation-delay:-4s"></span><span style="width:60px;height:60px;left:20%;top:72%;animation-delay:-1s"></span><span style="width:120px;height:120px;left:46%;top:80%;animation-delay:-3s"></span></div>
+<div class="hc"><h1>Օրգանիզմների բազմացման ձևերը</h1><p>Անսեռ և վեգետատիվ բազմացում</p><a class="btn" href="#s1">↓ Սկսել ուսումնասիրությունը</a></div></header>
+
+<section class="sec" id="s1"><h2>1․ Բազմացում</h2><p>Բազմացումը օրգանիզմների՝ իրենց նմանակներ առաջացնելու և տեսակը պահպանելու հատկությունն է։ Գոյություն ունի երկու հիմնական ձև։</p>
+<div class="g"><div class="c rv"><h3>Անսեռ բազմացում</h3>Մասնակցում է մեկ ծնող։ Սեռական բջիջներ չկան, իսկ սերունդը գենետիկորեն նման է ծնողին։</div><div class="c rv"><h3>Սեռական բազմացում</h3>Սովորաբար երկու ծնող։ Սեռական բջիջները (գամետները) միաձուլվում են, սերունդը բազմազան է։</div></div></section>
+
+<section class="sec" id="s2"><h2>2․ Անսեռ բազմացում</h2><p>Չորս հիմնական ձևերը՝ դիտիր անիմացիաները։</p><div class="g" id="as"></div></section>
+
+<section class="sec" id="s3"><h2>3․ Վեգետատիվ բազմացում</h2><p>Նոր բույսը զարգանում է մայր բույսի վեգետատիվ օրգաններից՝ արմատից, ցողունից, տերևից։ Սերունդը պահպանում է մայր բույսի հատկանիշները, իսկ բազմացումը արագ է՝ հարմար է արժեքավոր սորտերի պահպանման համար։ Սեղմիր քարտին։</p><div class="g" id="vg"></div></section>
+
+<section class="sec" id="lab"><h2>3D լաբորատորիա</h2><p>Ընտրիր գործընթացը և դիտիր այն։</p><div class="tabs" id="tb"></div><div class="lab"><canvas id="cv"></canvas></div><p id="cap" style="margin-top:12px"></p></section>
+
+<section class="sec" id="s4"><h2>4․ Համեմատություն</h2><div class="c tw rv"><table><tr><th>Հատկանիշ</th><th>Անսեռ</th><th>Սեռական</th></tr>
+<tr><td>Ծնողներ</td><td>Սովորաբար մեկ</td><td>Սովորաբար երկու</td></tr>
+<tr><td>Սեռական բջիջներ</td><td>Չեն մասնակցում</td><td>Մասնակցում են (գամետներ)</td></tr>
+<tr><td>Բեղմնավորում</td><td>Չկա</td><td>Կա՝ գամետների միաձուլում, զիգոտ</td></tr>
+<tr><td>Սերունդ</td><td>Գենետիկորեն նման է ծնողին</td><td>Գենետիկորեն բազմազան</td></tr>
+<tr><td>Փոփոխականություն</td><td>Փոքր</td><td>Մեծ՝ օգնում է հարմարվել</td></tr>
+<tr><td>Արագություն</td><td>Արագ, շատ սերունդ</td><td>Սովորաբար ավելի դանդաղ</td></tr></table></div></section>
+
+<section class="sec" id="s5"><h2>5․ Գիտելիքների ստուգում</h2><div class="c" id="qz"></div></section>
+<footer>Կենսաբանություն · Օրգանիզմների բազմացում</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const A=[['Կիսում','Մեկ բջիջը բաժանվում է երկու դուստր բջիջների։ Բնորոշ է միաբջիջ օրգանիզմներին։','ամեոբա, ինֆուզոր-կոշիկ, բակտերիաներ','1','<i style="--x:-28px"></i><i style="--x:28px;background:var(--bl)"></i>'],
+['Բողբոջում','Մայր օրգանիզմի վրա գոյանում է ելունդ՝ բողբոջ, որից աճում է նոր օրգանիզմ։','հիդրա, խմորասնկեր','2','<i></i><i style="width:20px;height:20px;--s0:0;--x:34px;--y:-20px;background:var(--bl)"></i>'],
+['Հատվածավորում','Օրգանիզմը բաժանվում է մասերի, և յուրաքանչյուրից վերականգնվում է ամբողջական անհատ։','սպիրոգիրա, պլանարիա','3','<i style="--y:-28px"></i><i style="background:var(--bl)"></i><i style="--y:28px"></i>'],
+['Սպորներով բազմացում','Սպորը պաշտպանիչ թաղանթով փոքրիկ բջիջ է. ցրվում է և բարենպաստ պայմաններում զարգացնում նոր օրգանիզմ։','մուկոր, մամուռներ, պտերներ','4','<i></i><i style="--x:-42px;--y:-22px"></i><i style="--x:42px;--y:-20px"></i><i style="--x:-32px;--y:28px"></i><i style="--x:36px;--y:30px"></i><i style="--y:-36px"></i>']];
+const V=[['🌿','Կոճղարմատներով','Ստորգետնյա ձևափոխված ընձյուղ՝ բողբոջներով։ Բողբոջներից աճում են նոր ընձյուղներ։','հովտաշուշան, իրիս'],
+['🌷','Սոխուկներով','Կարճ ցողուն՝ մսալի տերևներով։ Ստորին մասից արմատներ են աճում, բողբոջից՝ նոր բույս։','կակաչ, սոխ, սխտոր'],
+['🥔','Պալարներով','Հաստացած ստորգետնյա ընձյուղ՝ «աչքիկներով» (բողբոջներով)։ Յուրաքանչյուրից նոր ընձյուղ է աճում։','կարտոֆիլ, հողային տանձ'],
+['🍓','Բեղիկներով','Երկար սողացող ընձյուղ։ Հանգույցներում գոյանում են արմատներ և նոր բույս։','ելակ'],
+['🌱','Արմատային շառավիղներով','Արմատի վրա գոյացած բողբոջից աճում է նոր ընձյուղ։','ազնվամորի, սալորենի'],
+['✂️','Կտրոններով','Ցողունի կամ տերևի հատվածը դրվում է խոնավ միջավայրում, և գոյանում են արմատներ։','խաղող, հաղարջ, վարդ'],
+['🍇','Անդալիսով','Մայր բույսից չանջատված ճյուղը թաղվում է հողում։ Արմատակալելուց հետո այն անջատվում է։','հաղարջ, փշահաղարջ, խաղող'],
+['🌳','Պատվաստով','Մշակովի բույսի բողբոջը կամ ճյուղը միացվում է մեկ այլ բույսի արմատակալին։','խնձորենի, տանձենի, ծիրանենի']];
+document.getElementById('as').innerHTML=A.map(a=>`<div class="c rv"><div class="v v${a[3]}">${a[4]}</div><h3>${a[0]}</h3><p>${a[1]}</p><p><b>Օրինակներ՝</b> ${a[2]}</p></div>`).join('');
+document.getElementById('vg').innerHTML=V.map(v=>`<button class="c k rv"><span class="e" aria-hidden="true">${v[0]}</span><h3>${v[1]}</h3><span class="m">${v[2]}<br><b>Օրինակներ՝</b> ${v[3]}</span><span class="h">Սեղմիր՝ տեսնելու մեխանիզմը</span></button>`).join('');
+document.querySelectorAll('.k').forEach(k=>k.onclick=()=>k.classList.toggle('open'));
+
+/* 3D */
+const cv=document.getElementById('cv'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,50),G=new THREE.Group();
+C.position.z=7;R.setPixelRatio(Math.min(devicePixelRatio,2));S.add(G,new THREE.AmbientLight(0xffffff,.7));const L=new THREE.DirectionalLight(0xffffff,.8);L.position.set(3,5,5);S.add(L);
+const SP=new THREE.SphereGeometry(1,32,24),CY=new THREE.CylinderGeometry(1,1,1,16),E=t=>t*t*(3-2*t),cl=(x,a=0,b=1)=>Math.min(Math.max(x,a),b);
+const M=(g,c,o=1)=>{const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:c,roughness:.4,transparent:o<1,opacity:o}));G.add(m);return m};
+function rs(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}addEventListener('resize',rs);
+const modes=[
+()=>{const a=M(SP,0xc44a69,.8),b=M(SP,0xc44a69,.8),n=M(SP,0x14285a),m=M(SP,0x14285a);a.scale.setScalar(1.1);b.scale.setScalar(1.1);n.scale.setScalar(.35);m.scale.setScalar(.35);
+ return t=>{const d=E(cl((t-.3)/.6))*1.3,k=Math.max(E(cl(t/.4))*.55,d);a.position.x=-d;b.position.x=d;n.position.x=-k;m.position.x=k}},
+()=>{const h=M(CY,0xc44a69);h.scale.set(.7,3,.7);const p=M(SP,0xc44a69);p.scale.setScalar(.5);p.position.y=1.5;const b=M(SP,0xe8a0b4);
+ return t=>{const s=E(cl(t/.7)),f=Math.max(0,t-.8);b.scale.setScalar(.05+.45*s);b.position.set(.7+.3*s+f*5,-.3-f*3,0)}},
+()=>{const s=M(CY,0xdfe6f5);s.scale.set(.08,2.6,.08);s.position.y=-1.2;const c=M(SP,0xc44a69);const N=90,p=new Float32Array(N*3),v=[...Array(N)].map(()=>[Math.random()-.5,Math.random()*.7+.1,Math.random()-.5]),g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.BufferAttribute(p,3));G.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:.09})));
+ return t=>{const k=Math.max(0,t-.15)*4.5;v.forEach((a,i)=>{p[i*3]=a[0]*k*1.6;p[i*3+1]=.3+a[1]*k;p[i*3+2]=a[2]*k*1.6});g.attributes.position.needsUpdate=true;c.position.y=.3;c.scale.setScalar(.5+.04*Math.sin(t*50))}},
+()=>{const p=M(SP,0xb23a58);p.scale.set(1.1,.75,.85);p.position.y=-1.6;const s=M(CY,0xe8eef9),l=M(SP,0xe8a0b4),r=M(CY,0x8fb0ff);
+ return t=>{const h=.05+E(cl(t/.8))*2.6,n=.9*E(t);s.scale.set(.07,h,.07);s.position.y=-1.2+h/2;l.position.y=-1.2+h;l.scale.setScalar(Math.max(.001,(t-.6)*1.2));r.scale.set(.04,n+.001,.04);r.position.set(.2,-2.2-n/2,0)}},
+()=>{const w=M(CY,0x8fb0ff,.35);w.scale.set(1.2,1.4,1.2);w.position.y=-1.9;const s=M(CY,0xe8eef9);s.scale.set(.08,3,.08);const a=M(SP,0xe8a0b4),b=M(SP,0xe8a0b4);a.scale.set(.6,.1,.3);b.scale.set(.6,.1,.3);a.position.set(.5,1.2,0);b.position.set(-.5,.8,0);
+ const rt=[-.3,0,.3].map(x=>{const r=M(CY,0xc44a69);r.userData.x=x;return r});
+ return t=>rt.forEach((r,i)=>{const n=E(cl((t-.2-i*.1)/.5))*1.1;r.scale.set(.03,n+.001,.03);r.position.set(r.userData.x,-1.5-n/2,0)})}];
+const LB=[['Կիսում','Բջջի կիսում․ նախ բաժանվում է կորիզը, ապա՝ ցիտոպլազմը, և առաջանում է երկու դուստր բջիջ։'],['Բողբոջում','Հիդրայի բողբոջում․ ծնողի մարմնի վրա աճում է ելունդ, որն հետո անջատվում է և դառնում նոր հիդրա։'],['Սպորներ','Սպորների տարածում․ սպորանգիումից դուրս եկած սպորները ցրվում են շրջակայքում։'],['Պալար','Կարտոֆիլի պալարի «աչքիկից» աճում է ընձյուղ՝ տերևով, ներքևում՝ արմատ։'],['Կտրոն','Կտրոնի արմատակալում․ ջրում գտնվող ցողունի ստորին մասում գոյանում են արմատներ։']];
+let up;const tb=document.getElementById('tb');
+LB.forEach((l,i)=>{const b=document.createElement('button');b.className='t';b.textContent=l[0];b.onclick=()=>set(i);tb.appendChild(b)});
+function set(i){while(G.children.length)G.remove(G.children[0]);up=modes[i]();document.getElementById('cap').textContent=LB[i][1];[...tb.children].forEach((b,j)=>b.classList.toggle('on',i==j))}
+rs();set(0);const T0=performance.now();
+(function f(){requestAnimationFrame(f);rs();const n=performance.now();up((n-T0)/7000%1);G.rotation.y=Math.sin(n/2500)*.5;R.render(S,C)})();
+
+/* Quiz */
+const Q=[['Ի՞նչ է բազմացումը։',['Օրգանիզմի աճը','Նոր օրգանիզմների առաջացումը՝ տեսակը պահպանելու համար','Սննդի փոխարկումը էներգիայի','Նյութերի փոխանակությունը'],1,'Բազմացումը սերունդ տալու և տեսակը պահպանելու հատկությունն է։'],
+['Անսեռ բազմացման ժամանակ սերունդը ծագում է՝',['երկու ծնողից','մեկ ծնողից','զիգոտից','սերմից'],1,'Անսեռ բազմացմանը մասնակցում է մեկ ծնող, սերունդը նման է նրան։'],
+['Ինչպե՞ս է անսեռ բազմանում հիդրան։',['Կիսումով','Սպորներով','Բողբոջումով','Անդալիսով'],2,'Ծնողի մարմնի վրա գոյանում է ելունդ՝ բողբոջ, որից զարգանում է նոր հիդրա։'],
+['Ամեոբան բազմանում է՝',['բողբոջումով','կիսումով','պալարով','պատվաստով'],1,'Միաբջիջ օրգանիզմի բջիջը բաժանվում է երկու դուստր բջիջների։'],
+['Սպիրոգիրան և պլանարիան բազմանում են՝',['հատվածավորմամբ','սպորներով','բեղիկներով','պատվաստով'],0,'Մարմինը բաժանվում է մասերի, և յուրաքանչյուրից վերականգնվում է անհատ։'],
+['Ի՞նչ է սպորը։',['Բազմաբջիջ սերմ','Պաշտպանիչ թաղանթով փոքրիկ բջիջ, որից զարգանում է նոր օրգանիզմ','Սեռական բջիջ','Բույսի արմատ'],1,'Սպորները ցրվում են և բարենպաստ պայմաններում զարգացնում նոր օրգանիզմ։'],
+['Կարտոֆիլը վեգետատիվ բազմանում է՝',['բեղիկներով','սոխուկներով','պալարներով','արմատային շառավիղներով'],2,'Պալարի «աչքիկներից» աճում են նոր ընձյուղներ։'],
+['Ելակը բազմանում է՝',['բեղիկներով','կոճղարմատներով','սպորներով','կիսումով'],0,'Սողացող ընձյուղի հանգույցներում գոյանում են արմատներ և նոր բույս։'],
+['Պատվաստի ժամանակ մշակովի բույսի բողբոջը կամ ճյուղը միացվում է՝',['սեփական արմատին','այլ բույսի արմատակալին','սերմին','սպորին'],1,'Արմատակալը ապահովում է արմատային համակարգը։'],
+['Վեգետատիվ բազմացման հիմնական առանձնահատկությունը՝',['Առաջանում են նոր գենային համակցություններ','Սերունդը պահպանում է մայր բույսի հատկանիշները','Պարտադիր է բեղմնավորումը','Մասնակցում են երկու ծնող'],1,'Սերունդը զարգանում է մայր բույսի մասից, ուստի նման է նրան։']];
+let qi=0,sc=0,ans=0;const qz=document.getElementById('qz');
+function rq(){ans=0;if(qi>=Q.length){const p=sc/Q.length;qz.innerHTML=`<h3>Արդյունք՝ ${sc} / ${Q.length}</h3><div class="bar"><b style="width:${p*100}%"></b></div><p style="margin:12px 0">${p>=.9?'Գերազանց․ դու լավ տիրապետում ես թեմային։':p>=.6?'Լավ արդյունք։ Կրկնիր սխալ պատասխանած հարցերի թեմաները։':'Արժե նորից անցնել դասը և փորձել կրկին։'}</p><button class="b" data-a="again">Կրկնել թեստը</button>`;return}
+const q=Q[qi];qz.innerHTML=`<p>Հարց ${qi+1} / ${Q.length}</p><div class="bar"><b style="width:${qi/Q.length*100}%"></b></div><h3>${q[0]}</h3>`+q[1].map((o,i)=>`<button class="o" data-i="${i}">${o}</button>`).join('')+'<div id="fb"></div>'}
+function pk(i){if(ans)return;ans=1;const q=Q[qi],r=i==q[2];qz.querySelectorAll('.o').forEach((b,j)=>{b.disabled=true;if(j==q[2])b.classList.add('ok');else if(j==i)b.classList.add('no')});sc+=r;
+qz.querySelector('#fb').innerHTML=`<p class="${r?'g1':'r1'}">${r?'✔ Ճիշտ է։':'✘ Սխալ է։ Ճիշտ պատասխանը՝ «'+q[1][q[2]]+'»։'} ${q[3]}</p><button class="b" data-a="next">${qi==Q.length-1?'Տեսնել արդյունքը':'Հաջորդ հարցը'}</button>`}
+qz.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i!==undefined)pk(+b.dataset.i);else if(b.dataset.a=='next'){qi++;rq()}else if(b.dataset.a=='again'){qi=sc=0;rq()}};rq();
+
+/* GSAP */
+if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);const st={trigger:'.hero',start:'top top',end:'bottom top',scrub:true};
+gsap.to('.orbs',{yPercent:35,ease:'none',scrollTrigger:st});gsap.to('.hc',{yPercent:-18,opacity:.2,ease:'none',scrollTrigger:st});
+document.querySelectorAll('.rv').forEach(e=>gsap.from(e,{y:40,opacity:0,duration:.8,clearProps:'transform,opacity',scrollTrigger:{trigger:e,start:'top 90%'}}))}
+</script></body></html>
